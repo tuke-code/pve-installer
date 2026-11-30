@@ -1818,7 +1818,8 @@ _EOD
             my $user_cfg_fn = "$access_dir_fn/user.cfg";
             file_write_all("$targetdir/$user_cfg_fn", "user: root\@pam\n\temail ${mailto}\n");
 
-            chroot_chown($targetdir, $base_cfg_path, user => 'www-data', recursive => 1);
+            # root-owned since PDM 1.1.9, its privileged API daemon does not start otherwise
+            chroot_chown($targetdir, $base_cfg_path, user => 'root', group => 'www-data');
             chroot_chmod($targetdir, $base_cfg_path, mode => '01770');
             chroot_chown(
                 $targetdir, $access_dir_fn,
