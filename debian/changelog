@@ -1,3 +1,11 @@
+proxmox-installer (9.2.14) trixie; urgency=medium
+
+  * install: create the configuration directory of Proxmox Datacenter Manager
+    owned by root, as expected since its version 1.1.9. With the previous
+    owner, its API daemons did not start on a new installation.
+
+ -- Proxmox Support Team <support@proxmox.com>  Mon, 30 Nov 2026 01:37:35 +0100
+
 proxmox-installer (9.2.13) trixie; urgency=medium
 
   * network: name the management VLAN interface after the interface it is
